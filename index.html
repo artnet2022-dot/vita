@@ -76,6 +76,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wrap { width: min(1260px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
 .num, .ltr { font-family: var(--latin); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .brandword { font-family: var(--brand); font-weight: 700; }
+/* «إلكم» as the brand writes it: the orange dot of the mark in place of the
+   hamza under the alef. The alef never joins the letter after it, so its own
+   span leaves the word shaped as one. */
+.ilk { position: relative; display: inline-block; }
+.ilk::after { content: ""; position: absolute; left: 50%; bottom: -.17em; width: .17em; height: .17em; translate: -50% 0; border-radius: 50%; background: #E8572A; }
 
 /* eyebrow: the mark's dot leads every section */
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 14px/1 var(--display); color: var(--orange-text); letter-spacing: .02em; }
@@ -109,6 +114,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; gap: clamp(24px, 4vw, 56px); }
 .hero h1 { font-size: clamp(44px, 7.4vw, 92px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
 .hero h1 em { font-style: normal; color: var(--orange); }
+/* The name in the headline in ink, so its orange dot is what shines. */
+.hero h1 em.brandword { color: var(--ink); }
 .hero h1 .brandword { font-weight: 700; }
 .hero .lead { margin-top: 22px; font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); max-width: 46ch; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -378,7 +385,7 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <a class="logo" href="#" aria-label="إلكم، أول الصفحة">
       <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M56 16 V78 Q56 92 42 92 H32" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink)"/><path d="M88 30 V80" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" style="color:var(--ink)"/><circle cx="88" cy="103" r="9.3" fill="#E8572A"/></svg>
-      <span>إلكم</span>
+      <span><span class="ilk">ا</span>لكم</span>
     </a>
     <nav class="nav" aria-label="أقسام الصفحة">
       <a href="#journey">الرحلة</a>
@@ -402,7 +409,7 @@ footer a:hover { color: var(--ink); }
   <div class="wrap">
     <div>
       <span class="eyebrow">منصة صحية عراقية</span>
-      <h1 style="margin-top:18px">إنت بالمركز،<br>وكلنا <em class="brandword">إلكم</em>.</h1>
+      <h1 style="margin-top:18px">إنت بالمركز،<br>وكلنا <em class="brandword"><span class="ilk">ا</span>لكم</em>.</h1>
       <p class="lead">طبيبك ومختبرك ومركز الأشعة وصيدليتك وسجل عائلتك، يشتغلون على ملف واحد يمشي وياك من الحجز لآخر جرعة دوا. التطبيق ببلاش للمراجعين، وبكل محافظات العراق.</p>
       <div class="cta">
         <a class="btn btn-orange" href="#get">حمّل إلكم</a>
@@ -671,7 +678,7 @@ footer a:hover { color: var(--ink); }
     <div class="get-box">
       <svg class="mark-big" viewBox="0 0 120 120" aria-hidden="true"><path d="M56 16 V78 Q56 92 42 92 H32" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 30 V80" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round"/><circle cx="88" cy="103" r="9.3" fill="#E8572A"/></svg>
       <div>
-        <h2>حمّل <span class="brandword">إلكم</span></h2>
+        <h2>حمّل <span class="brandword"><span class="ilk">ا</span>لكم</span></h2>
         <p>التطبيق ببلاش للمراجعين وعوائلهم.</p>
         <div class="stores">
           <a class="store main" href="https://ilkum.app/download"><b>أندرويد</b><span>تنزيل مباشر</span></a>
@@ -688,7 +695,7 @@ footer a:hover { color: var(--ink); }
 <footer>
   <div class="wrap">
     <svg class="ilkum" viewBox="18 4 352 112" role="img" aria-label="iLKUM" direction="ltr" style="direction:ltr"><polygon points="71.5,16.0 71.5,26.3 71.5,36.7 71.5,47.0 71.5,57.3 71.5,67.7 71.5,77.9 71.6,78.8 71.7,79.7 72.0,80.5 72.4,81.2 72.8,82.0 73.4,82.6 74.0,83.2 74.8,83.6 75.5,84.0 76.3,84.3 77.2,84.4 78.2,84.5 82.0,84.5 88.0,84.5 90.3,84.9 92.4,85.9 94.1,87.6 95.1,89.7 95.5,92.0 95.1,94.3 94.1,96.4 92.4,98.1 90.3,99.1 88.0,99.5 82.0,99.5 77.8,99.5 75.2,99.3 72.4,98.8 69.8,97.9 67.2,96.6 64.9,95.1 62.8,93.2 60.9,91.1 59.4,88.8 58.1,86.2 57.2,83.6 56.7,80.8 56.5,78.1 56.5,67.7 56.5,57.3 56.5,47.0 56.5,36.7 56.5,26.3 56.5,16.0 56.9,13.7 57.9,11.6 59.6,9.9 61.7,8.9 64.0,8.5 66.3,8.9 68.4,9.9 70.1,11.6 71.1,13.7" fill="currentColor"/><polygon points="39.5,30.0 39.5,55.0 39.5,80.0 39.1,82.3 38.1,84.4 36.4,86.1 34.3,87.1 32.0,87.5 29.7,87.1 27.6,86.1 25.9,84.4 24.9,82.3 24.5,80.0 24.5,55.0 24.5,30.0 24.9,27.7 25.9,25.6 27.6,23.9 29.7,22.9 32.0,22.5 34.3,22.9 36.4,23.9 38.1,25.6 39.1,27.7" fill="currentColor"/><circle cx="32" cy="103" r="9.3" fill="#E8572A"/><text x="104" y="99.5" direction="ltr" text-anchor="start" font-family="Outfit, Segoe UI, Arial, sans-serif" font-weight="700" font-size="124" fill="currentColor">KUM</text></svg>
-    <span><span class="brandword" style="color:var(--ink)">إلكم</span> © 2026، العراق</span>
+    <span><span class="brandword" style="color:var(--ink)"><span class="ilk">ا</span>لكم</span> © 2026، العراق</span>
     <nav aria-label="روابط">
       <a href="https://ilkum.app/privacy">سياسة الخصوصية</a>
       <a href="https://ilkum.app/delete-account">حذف الحساب</a>
